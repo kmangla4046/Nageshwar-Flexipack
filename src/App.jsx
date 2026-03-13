@@ -2,10 +2,12 @@ import React from "react";
 import NavBar from "./Components/Navbar";
 import { Outlet } from "react-router-dom";
 import Footer from "./Components/Footer";
+import ScrollToTop from "./Components/scrollToTop";
 
 const App = () => {
   return (
     <div>
+      <ScrollToTop />
       <NavBar />
       <Outlet />
       <Footer />
