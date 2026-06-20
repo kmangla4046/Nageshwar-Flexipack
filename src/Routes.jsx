@@ -1,6 +1,6 @@
 import React from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import Home from "./Components/home";
+import Home from "./Components/Home";
 import AboutUs from "./Components/AboutUs";
 import Products from "./Components/Products";
 import Manufacturing from "./Components/Manufacturing";

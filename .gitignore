@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Unused/unnecessary assets
+public/facility-tour.mp4
+public/hdpe.jpeg
+public/Nageshwar Flexi Pack (E-Catalogue) (2).pdf
+public/qaulity.jpeg
+public/data (Unzipped Files)/
+

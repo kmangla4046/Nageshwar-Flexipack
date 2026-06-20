@@ -7,11 +7,11 @@ const NavBar = () => {
   // Helper function to handle active link styling
   const linkStyles = ({ isActive }) =>
     isActive
-      ? "text-indigo-600 border-b-2 border-indigo-600 pb-1 transition-all"
-      : "text-slate-600 hover:text-indigo-600 hover:border-b-2 hover:border-indigo-600 pb-1 transition-all border-b-2 border-transparent";
+      ? "text-[#0d3320] border-b-2 border-theme-subtle pb-1 transition-all"
+      : "text-theme-dark hover:text-[#0d3320] hover:border-b-2 hover:border-theme-dark pb-1 transition-all border-b-2 border-transparent";
 
   return (
-    <nav className="bg-white shadow-sm sticky top-0 z-50 border-b border-slate-100">
+    <nav className="shadow-sm sticky top-0 z-50 bg-theme-bg border-b border-[#e8e8e0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
           {/* BRAND LOGO & NAME */}
@@ -22,17 +22,14 @@ const NavBar = () => {
             <img
               src="/NFPL_icon_gold.png"
               className="h-10 md:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-              alt="NFPPL Logo"
+              alt="NFPL Logo"
             />
             <div className="flex flex-col justify-center">
-              <span className="hidden sm:block font-black text-xl md:text-2xl text-slate-900 tracking-tighter leading-none">
-                Nageshwar Flexi Pack
+              <span className="hidden sm:block font-black text-xl md:text-2xl text-theme-dark tracking-tighter leading-none">
+                Nageshwar FlexiPack Pvt. Ltd.
               </span>
-              <span className="hidden sm:block text-[11px] font-bold text-amber-500 uppercase tracking-widest mt-1 leading-none">
-                Pvt. Ltd.
-              </span>
-              <span className="sm:hidden font-black text-2xl text-slate-900 tracking-tighter">
-                NFPPL
+              <span className="sm:hidden font-black text-2xl text-theme-dark tracking-tighter">
+                NFPL
               </span>
             </div>
           </NavLink>
@@ -53,7 +50,7 @@ const NavBar = () => {
             </NavLink>
             <NavLink
               to="/contact"
-              className="bg-slate-900 text-white px-3 py-2 text-xs lg:px-6 lg:py-3 lg:text-sm hover:bg-amber-400 hover:text-slate-900 transition-colors duration-300 shadow-md whitespace-nowrap"
+              className="px-3 py-2 text-xs lg:px-6 lg:py-3 lg:text-sm font-black hover:bg-[#0f4425] transition-colors duration-300 shadow-none whitespace-nowrap rounded-sm bg-theme-dark text-theme-bg"
             >
               Contact Us
             </NavLink>
@@ -63,7 +60,7 @@ const NavBar = () => {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setOpen(!open)}
-              className="text-slate-900 hover:text-indigo-600 focus:outline-none p-2"
+              className="focus:outline-none p-2 transition-colors text-theme-dark hover:text-[#0d3320]"
               aria-label="Toggle Menu"
             >
               <svg
@@ -98,40 +95,56 @@ const NavBar = () => {
 
       {/* MOBILE DROPDOWN MENU */}
       {open && (
-        <div className="md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl pb-6">
+        <div className="md:hidden bg-theme-bg border-t border-[#e8e8e0] absolute w-full left-0 shadow-xl pb-6">
           <div className="flex flex-col px-6 pt-4 space-y-4 font-bold text-sm tracking-widest uppercase">
             <NavLink
               to="/"
               onClick={() => setOpen(false)}
-              className="block py-3 text-slate-600 hover:text-indigo-600 border-b border-slate-50"
+              className={({ isActive }) =>
+                `block py-3 border-b border-[#e8e8e0] transition-colors ${
+                  isActive ? "text-[#0d3320]" : "text-theme-dark hover:text-[#0d3320]"
+                }`
+              }
             >
               Home
             </NavLink>
             <NavLink
               to="/about"
               onClick={() => setOpen(false)}
-              className="block py-3 text-slate-600 hover:text-indigo-600 border-b border-slate-50"
+              className={({ isActive }) =>
+                `block py-3 border-b border-[#e8e8e0] transition-colors ${
+                  isActive ? "text-[#0d3320]" : "text-theme-dark hover:text-[#0d3320]"
+                }`
+              }
             >
               About
             </NavLink>
             <NavLink
               to="/services"
               onClick={() => setOpen(false)}
-              className="block py-3 text-slate-600 hover:text-indigo-600 border-b border-slate-50"
+              className={({ isActive }) =>
+                `block py-3 border-b border-[#e8e8e0] transition-colors ${
+                  isActive ? "text-[#0d3320]" : "text-theme-dark hover:text-[#0d3320]"
+                }`
+              }
             >
               Services
             </NavLink>
             <NavLink
               to="/products"
               onClick={() => setOpen(false)}
-              className="block py-3 text-slate-600 hover:text-indigo-600 border-b border-slate-50"
+              className={({ isActive }) =>
+                `block py-3 border-b border-[#e8e8e0] transition-colors ${
+                  isActive ? "text-[#0d3320]" : "text-theme-dark hover:text-[#0d3320]"
+                }`
+              }
             >
               Products
             </NavLink>
             <NavLink
               to="/contact"
               onClick={() => setOpen(false)}
-              className="block mt-4 text-center bg-amber-400 text-slate-900 px-6 py-4 hover:bg-slate-900 hover:text-white transition-colors shadow-sm"
+              className="block mt-4 text-center font-black px-6 py-4 hover:bg-[#0f4425] transition-colors rounded-sm bg-theme-dark text-theme-bg shadow-none"
             >
               Contact Us
             </NavLink>
